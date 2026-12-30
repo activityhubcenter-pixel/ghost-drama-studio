@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>สตูดิโอละครสั้นผี — 5 EP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Charm:wght@400;700&family=Charmonman:wght@400;700&family=Kanit:wght@500;600;700&family=Noto+Serif+Thai:wght@500;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Srisakdi:wght@400;700&family=Taviraj:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #0f1014;
+    --bg2: #14151c;
+    --card: #171820;
+    --input: #1f212b;
+    --border: #2a2c38;
+    --border-strong: #393c4d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --red: #e11d48;
+    --red-soft: rgba(225, 29, 72, 0.14);
+    --red-border: rgba(225, 29, 72, 0.42);
+    --purple: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.14);
+    --purple-border: rgba(168, 85, 247, 0.42);
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --glass: rgba(20, 21, 28, 0.86);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    --radius: 12px;
+  }
+  [data-theme="light"] {
+    --bg: #f6f7f9;
+    --bg2: #eef0f4;
+    --card: #ffffff;
+    --input: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --red: #b91c1c;
+    --red-soft: rgba(185, 28, 28, 0.08);
+    --red-border: rgba(185, 28, 28, 0.35);
+    --purple: #6d28d9;
+    --purple-soft: rgba(109, 40, 217, 0.08);
+    --purple-border: rgba(109, 40, 217, 0.32);
+    --emerald: #047857;
+    --amber: #b45309;
+    --glass: rgba(255, 255, 255, 0.88);
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Prompt', 'Sarabun', system-ui, -apple-system, sans-serif;
+    min-height: 100vh; overflow-x: hidden; line-height: 1.5;
+    transition: background .2s ease, color .2s ease;
+  }
+  button, input, select, textarea { font-family: inherit; color: var(--text); }
+  input, select, textarea {
+    width: 100%; background: var(--input); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none;
+    transition: border-color .15s, background .2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--purple); }
+  textarea { resize: vertical; min-height: 64px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.2px; line-height: 1.55; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+  /* Compact Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center; background: var(--red-soft); border: 1px solid var(--red-border); color: var(--red);
+  }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+
+  /* Main Layout */
+  .container {
+    max-width: 1240px; margin: 0 auto;
+    padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+    background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav-inner {
+    max-width: 920px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px;
+  }
+  .bnav-btn {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    border-radius: 10px; padding: 6px 2px; min-height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    cursor: pointer; transition: .15s; min-width: 0;
+  }
+  .bnav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+  .bnav-btn span { font-size: 10.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .bnav-btn:hover { color: var(--text); }
+  .bnav-btn.active { color: var(--red); background: var(--red-soft); border-color: var(--red-border); font-weight: 600; }
+  @media (max-width: 420px) { .bnav-btn span { font-size: 9.2px; } .bnav-btn svg { width: 17px; height: 17px; } }
+
+  /* Clean Cards & Grid */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-title { margin: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .grid { display: grid; gap: 12px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } .brand h1 { font-size: 13.5px; } }
+  label.fld { display: block; font-size: 11.8px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .between { justify-content: space-between; }
+
+  /* Buttons */
+  .btn {
+    min-height: 40px; padding: 8px 13px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+    font-size: 12.8px; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: .15s;
+  }
+  .btn:hover { background: var(--input); }
+  .btn:active { transform: scale(.98); }
+  .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-red { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+  .btn-red:hover { filter: brightness(1.08); background: var(--red); }
+  .btn-purple { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+  .btn-purple:hover { filter: brightness(1.08); background: var(--purple); }
+  .btn-soft { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); }
+  .btn-soft-red { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+
+  /* Badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); color: var(--muted); }
+  .b-red { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+  .b-purple { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); }
+  .dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; background: var(--muted); }
+  .dot-on { background: var(--emerald); }
+
+  /* EP Pills */
+  .ep-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+  @media (max-width: 720px) { .ep-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ep-pill {
+    padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg2); cursor: pointer; text-align: left; transition: .15s;
+  }
+  .ep-pill.active { border-color: var(--red); background: var(--red-soft); }
+  .ep-pill .ep-t { font-size: 12.2px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ep-pill .ep-m { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+
+  /* Scene / Shot */
+  .scene-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .shot-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 9px; }
+  .shot-flagged { border-color: var(--red) !important; background: var(--red-soft) !important; }
+  mark.flag-red { background: var(--red-soft); color: var(--red); border-bottom: 2px solid var(--red); padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+
+  /* Timeline & Bars */
+  .timeline { display: flex; gap: 3px; width: 100%; height: 24px; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 3px; overflow: hidden; }
+  .tl-seg { height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
+  .bar-track { width: 100%; height: 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
+
+  /* Swatch Buttons */
+  .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .swatch-btn {
+    width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--border);
+    cursor: pointer; transition: transform .12s;
+  }
+  .swatch-btn.active { border-color: var(--purple); transform: scale(1.1); box-shadow: 0 0 0 2px var(--card) inset; }
+
+  /* Cover Mockup Studio (Always Dark Cinematic Frame) */
+  .cover-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; align-items: start; }
+  @media (max-width: 960px) { .cover-grid { grid-template-columns: 1fr; } }
+  .mockup-stage {
+    background: var(--bg2); border: 1px dashed var(--border-strong); border-radius: 12px;
+    padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: sticky; top: 72px;
+  }
+  .cover-frame {
+    position: relative; width: 100%; max-width: 280px; border-radius: 12px; overflow: hidden;
+    border: 1px solid #334155; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    display: flex; flex-direction: column; padding: 14px; color: #f8fafc;
+    background: linear-gradient(160deg, #1b0a10 0%, #0d0d14 55%, #07070a 100%);
+  }
+  .cover-frame.ar-9-16 { aspect-ratio: 9 / 16; max-width: 265px; }
+  .cover-frame.ar-16-9 { aspect-ratio: 16 / 9; max-width: 100%; }
+  .cover-frame.ar-3-4 { aspect-ratio: 3 / 4; max-width: 290px; }
+  .cover-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 42%, transparent 20%, rgba(0,0,0,.82) 96%); }
+  .cover-sil { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: .45; }
+  .cover-safe { position: absolute; inset: 9% 8% 16% 8%; border: 1px dashed rgba(255,255,255,.38); border-radius: 6px; pointer-events: none; display: none; }
+  .cover-safe.show { display: block; }
+  .cover-layer { position: relative; z-index: 2; width: 100%; height: 100%; display: flex; flex-direction: column; }
+  .pos-top { justify-content: flex-start; }
+  .pos-center { justify-content: center; }
+  .pos-bottom { justify-content: flex-end; }
+  .cv-badge-el { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; letter-spacing: .4px; }
+  .cv-title-el { margin: 4px 0; line-height: 1.18; font-weight: 700; word-break: break-word; }
+  .cv-ep-title-el { margin: 2px 0; line-height: 1.25; font-weight: 600; }
+  .cv-hook-el { margin: 4px 0 0; font-size: 11px; color: #e2e8f0; text-shadow: 0 1px 6px rgba(0,0,0,.95); }
+
+  /* Floating HUD */
+  #hudOverlay {
+    position: fixed; right: 16px; bottom: 84px; width: min(370px, 92vw); height: 260px;
+    min-width: 260px; min-height: 180px; resize: both; overflow: hidden; z-index: 950;
+    display: none; flex-direction: column;
+    background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.4);
+  }
+  #hudOverlay.open { display: flex; }
+  #hudDragBar {
+    padding: 8px 10px; background: var(--bg2); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: move; user-select: none;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  #hudOverlay.controls-hidden #hudDragBar { opacity: 0; pointer-events: none; transform: translateY(-10px); }
+  #hudBody { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; }
+  .hud-timer { font-size: 32px; font-weight: 700; color: var(--purple); line-height: 1; }
+  .hud-timer.warn { color: var(--red); }
+
+  /* Modals & Toasts */
+  .modal-bg { position: fixed; inset: 0; z-index: 980; background: rgba(0,0,0,.65); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px; box-shadow: 0 20px 48px rgba(0,0,0,.45); }
+  #toastWrap { position: fixed; top: 14px; right: 14px; z-index: 1000; display: flex; flex-direction: column; gap: 6px; max-width: min(340px, 90vw); pointer-events: none; }
+  .toast { pointer-events: auto; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); font-size: 13px; font-weight: 500; box-shadow: var(--shadow); }
+  .toast.ok { border-color: var(--emerald); color: var(--emerald); }
+  .toast.err { border-color: var(--red); color: var(--red); }
+  .toast.warn { border-color: var(--amber); color: var(--amber); }
+
+  /* Table */
+  table.clean { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  table.clean th, table.clean td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; vertical-align: top; }
+  table.clean th { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  .font-preview-chip {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--bg2);
+    font-size: 18px; line-height: 1.3; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Compact Clean Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 00-7 7v8l2.5-1.6L10 18l2-1.6L14 18l2.5-1.6L19 18v-8a7 7 0 00-7-7z"/><circle cx="9.5" cy="10" r="1" fill="currentColor"/><circle cx="14.5" cy="10" r="1" fill="currentColor"/></svg>
+      </div>
+      <div style="min-width:0;">
+        <h1>สตูดิโอละครสั้นผี — 5 EP</h1>
+        <div class="brand-sub" id="headerSeriesName">ห้อง 404 ห้ามเปิดหลังตีสาม</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()" title="สลับโหมดสี">🌙 กลางคืน</button>
+      <button class="btn btn-sm btn-soft" onclick="openHud()">⏱ HUD</button>
+      <button class="btn btn-sm" onclick="openApiModal()"><span id="apiDot" class="dot"></span> API</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: วางซีรีส์ -->
+  <section id="tab-series" class="panel active">
+    <div class="card">
+      <div class="card-h">
+        <h2 class="card-title">โครงเรื่อง 5 EP <span class="badge b-red">ผีล้วน</span></h2>
+        <button class="btn btn-sm btn-red" onclick="generateNewSeries()">⚡ สุ่มซีรีส์ใหม่</button>
+      </div>
+      <div class="grid g3">
+        <div><label class="fld">ชื่อเรื่อง</label><input id="sTitle" oninput="updateSeriesMeta()" placeholder="ชื่อซีรีส์"></div>
+        <div><label class="fld">ประเภทผี</label>
+          <select id="sGhostType" onchange="updateSeriesMeta()">
+            <option>ผีหอพัก/ห้องเช่า</option><option>ผีไทยโบราณ/นางรำ</option><option>ผีบ้านร้าง/คฤหาสน์</option>
+            <option>ผีโรงพยาบาล</option><option>ผีทางสามแพร่ง</option><option>ผีกล้องวงจรปิด</option>
+          </select>
+        </div>
+        <div><label class="fld">สถานที่หลัก</label><input id="sLocation" oninput="updateSeriesMeta()" placeholder="เช่น หอพักเก่าชั้น 4"></div>
+      </div>
+      <div class="grid g3" style="margin-top:10px;">
+        <div><label class="fld">ความยาว / EP</label>
+          <select id="sPreset" onchange="updateSeriesMeta()">
+            <option value="viral">45–60 วิ</option>
+            <option value="standard">60–90 วิ</option>
+            <option value="mini">120–180 วิ</option>
+          </select>
+        </div>
+        <div><label class="fld">โทนหลอน</label>
+          <select id="sTone" onchange="updateSeriesMeta()">
+            <option>กดดันหลอนจิตวิทยา</option><option>จัมพ์สแกร์</option><option>CCTV สมจริง</option><option>ไทยพื้นบ้าน</option>
+          </select>
+        </div>
+        <div><label class="fld">อัตราส่วน</label>
+          <select id="sAspect" onchange="updateSeriesMeta()">
+            <option value="9:16">9:16</option><option value="16:9">16:9</option><option value="3:4">3:4</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label class="fld">คำโปรยสั้น</label>
+        <input id="sLogline" oninput="updateSeriesMeta()" placeholder="Logline สั้นๆ">
+      </div>
+    </div>
+    <div class="grid g2" id="arcCards"></div>
+  </section>
+
+  <!-- TAB 2: ตัวละคร -->
+  <section id="tab-characters" class="panel">
+    <div class="card">
+      <div class="card-h">
+        <h2 class="card-title">คลังตัวละคร Dual-State</h2>
+        <div class="row">
+          <button class="btn btn-sm" onclick="exportCharsJson()">ส่งออก .json</button>
+          <label class="btn btn-sm" style="cursor:pointer;">นำเข้า .json<input type="file" accept=".json" style="display:none" onchange="importCharsJson(event)"></label>
+        </div>
+      </div>
+      <input type="hidden" id="cEditId">
+      <div class="grid g4">
+        <div><label class="fld">ชื่อ</label><input id="cName" placeholder="เช่น นพ"></div>
+        <div><label class="fld">บทบาท</label><select id="cRole"><option>ตัวเอก</option><option>ตัวสมทบ</option><option>ผีหลัก</option><option>ตัวหลอก</option></select></div>
+        <div><label class="fld">อายุ</label><input id="cAge" placeholder="27"></div>
+        <div><label class="fld">เพศ</label><input id="cGender" placeholder="ชายไทย"></div>
+      </div>
+      <div class="grid g2" style="margin-top:10px;">
+        <div><label class="fld">Lock ร่างคน (EN)</label><textarea id="cHumanEn" class="mono" rows="2" placeholder="English description..."></textarea></div>
+        <div><label class="fld">Lock ร่างผี (EN)</label><textarea id="cGhostEn" class="mono" rows="2" placeholder="English ghost description..."></textarea></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-sm btn-purple" onclick="saveChar()">บันทึกตัวละคร</button>
+        <button class="btn btn-sm" onclick="clearCharForm()">ล้าง</button>
+      </div>
+    </div>
+    <div class="grid g2" id="charGrid"></div>
+  </section>
+
+  <!-- TAB 3: เขียนบท -->
+  <section id="tab-script" class="panel">
+    <div class="card">
+      <div class="card-h">
+        <h2 class="card-title">เขียนบท & ช็อตย่อย</h2>
+        <div class="row">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+            <input type="checkbox" id="toggleRedQC" checked onchange="renderScriptTab()" style="width:auto;"> ไฮไลท์จุดตรวจ
+          </label>
+          <button class="btn btn-sm btn-soft-red" onclick="scanQC()">⚠ สแกน</button>
+        </div>
+      </div>
+      <div class="ep-pills" id="scriptEpPills"></div>
+      <div class="row between" style="font-size:12px;margin-bottom:5px;">
+        <span id="tlLabel" style="font-weight:600;"></span>
+        <span id="tlTarget" style="color:var(--muted);"></span>
+      </div>
+      <div class="timeline" id="pacingTimeline"></div>
+    </div>
+    <div id="scriptContent"></div>
+    <button class="btn" style="width:100%;" onclick="addScene()">+ เพิ่มฉากใหม่</button>
+  </section>
+
+  <!-- TAB 4: PROMPT วิดีโอ -->
+  <section id="tab-prompts" class="panel">
+    <div class="card">
+      <div class="card-h">
+        <h2 class="card-title">Prompt วิดีโอ AI</h2>
+        <div class="row">
+          <button class="btn btn-sm btn-purple" onclick="copyAllEpVideoPrompts()">คัดลอกทั้ง EP</button>
+          <button class="btn btn-sm btn-soft-red" onclick="copyText(NEG_VIDEO,'คัดลอก Negative แล้ว')">Negative</button>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div><label class="fld">ตอน</label>
+          <select id="pEpSel" onchange="renderVideoPrompts()">
+            <option value="0">EP.1</option><option value="1">EP.2</option><option value="2">EP.3</option><option value="3">EP.4</option><option value="4">EP.5</option>
+          </select>
+        </div>
+        <div><label class="fld">เครื่องมือ</label>
+          <select id="pTool" onchange="renderVideoPrompts()">
+            <option value="flow">Google Flow</option>
+            <option value="meta">Meta AI</option>
+          </select>
+        </div>
+        <div><label class="fld">แสงต่อเนื่อง</label>
+          <select id="pLight" onchange="renderVideoPrompts()">
+            <option>Flickering fluorescent corridor</option>
+            <option>Cold moonlight & deep shadow</option>
+            <option>Dim tungsten vs pitch black</option>
+            <option>Crimson rim light in dark fog</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
+          <input type="checkbox" id="pIncludeOpenCard" checked onchange="renderVideoPrompts()" style="width:auto;"> ช็อตแรก: รวม Title Card เปิดตอน (ใช้ฟอนต์จากหน้าปก)
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
+          <input type="checkbox" id="pIncludeEndCard" checked onchange="renderVideoPrompts()" style="width:auto;"> ช็อตสุดท้าย: รวมการ์ด "ติดตามตอนต่อไป"
+        </label>
+      </div>
+    </div>
+    <div id="videoPromptList"></div>
+  </section>
+
+  <!-- TAB 5: PROMPT หน้าปก & ฟอนต์ -->
+  <section id="tab-cover" class="panel">
+    <div class="card">
+      <div class="card-h">
+        <h2 class="card-title">Prompt หน้าปก & ฟอนต์ <span class="badge b-purple">Typography</span></h2>
+        <div class="row">
+          <button class="btn btn-sm" onclick="randomizeCoverIdea()">🎲 สุ่มสไตล์</button>
+          <button class="btn btn-sm btn-red" onclick="generateAll5Covers()">⚡ สร้างครบ 5 EP</button>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div><label class="fld">เป้าหมาย</label>
+          <select id="cvTarget" onchange="loadCoverTarget()">
+            <option value="series">ภาพรวมซีรีส์</option>
+            <option value="0">EP.1</option><option value="1">EP.2</option><option value="2">EP.3</option><option value="3">EP.4</option><option value="4">EP.5</option>
+          </select>
+        </div>
+        <div><label class="fld">อัตราส่วน</label>
+          <select id="cvAspect" onchange="updateCoverLive()">
+            <option value="9:16">9:16</option><option value="16:9">16:9</option><option value="3:4">3:4</option>
+          </select>
+        </div>
+        <div><label class="fld">แพลตฟอร์ม AI</label>
+          <select id="cvPlatform" onchange="updateCoverLive()">
+            <option value="flow">Google Flow / Imagen</option>
+            <option value="midjourney">Midjourney</option>
+            <option value="meta">Meta AI</option>
+            <option value="flux">Flux / ChatGPT</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-grid">
+      <!-- Left Column: Typography + Visual Controls -->
+      <div>
+        <!-- Typography Spec Card -->
+        <div class="card">
+          <div class="card-h" style="margin-bottom:10px;">
+            <h3 class="card-title" style="font-size:14px;">1. ฟอนต์ชื่อเรื่อง</h3>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+              <input type="checkbox" id="cvEmbedText" checked onchange="updateCoverLive()" style="width:auto;"> ฝังข้อความและฟอนต์ใน Prompt
+            </label>
+          </div>
+          <div class="grid g2">
+            <div><label class="fld">ฟอนต์ชื่อเรื่อง</label><select id="cvTitleFont" onchange="updateCoverLive()"></select></div>
+            <div><label class="fld">ข้อความชื่อเรื่อง</label><input id="cvTitleText" oninput="updateCoverLive()" placeholder="ชื่อเรื่อง"></div>
+          </div>
+          <div id="titleFontPreview" class="font-preview-chip" style="margin-top:8px;">ห้อง 404 ห้ามเปิดหลังตีสาม</div>
+          <div class="grid g3" style="margin-top:10px;">
+            <div><label class="fld">เอฟเฟกต์</label>
+              <select id="cvTitleEffect" onchange="updateCoverLive()">
+                <option value="fog">เงาหมอกลึก</option>
+                <option value="glow">ขอบเรืองแสงแดง</option>
+                <option value="cracked">รอยแตกผุ</option>
+                <option value="blood">หยดเลือดจาง</option>
+                <option value="clean">เรียบคลีน</option>
+              </select>
+            </div>
+            <div><label class="fld">ตำแหน่ง</label>
+              <select id="cvTitlePos" onchange="updateCoverLive()">
+                <option value="top">บน</option><option value="center">กลาง</option><option value="bottom" selected>ล่าง</option>
+              </select>
+            </div>
+            <div><label class="fld">ขนาด (px)</label><input id="cvTitleSize" type="number" min="16" max="38" value="23" oninput="updateCoverLive()"></div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="fld">สีชื่อเรื่อง</label>
+            <div class="swatch-row" id="titleColorSwatches"></div>
+          </div>
+        </div>
+
+        <!-- EP Badge & Episode Title Font Card -->
+        <div class="card">
+          <h3 class="card-title" style="font-size:14px;margin-bottom:10px;">2. ฟอนต์ป้าย EP & ชื่อตอน</h3>
+          <div class="grid g2">
+            <div><label class="fld">ฟอนต์ป้าย EP / ชื่อตอน</label><select id="cvEpFont" onchange="updateCoverLive()"></select></div>
+            <div><label class="fld">รูปแบบป้าย</label>
+              <select id="cvBadgeStyle" onchange="updateCoverLive()">
+                <option value="red">ป้ายแดงมุมบน</option>
+                <option value="dark">แถบดำโปร่ง</option>
+                <option value="white">ข้อความขาวคลีน</option>
+                <option value="metal">ตัวพิมพ์โลหะคม</option>
+                <option value="neon">ขอบนีออนจาง</option>
+              </select>
+            </div>
+          </div>
+          <div id="epFontPreview" class="font-preview-chip" style="margin-top:8px;font-size:15px;">EP.1 · เสียงเคาะตอน 03:03</div>
+          <div class="grid g3" style="margin-top:10px;">
+            <div><label class="fld">ป้าย EP</label><input id="cvBadgeText" oninput="updateCoverLive()" placeholder="EP.1"></div>
+            <div><label class="fld">ชื่อตอน</label><input id="cvEpTitle" oninput="updateCoverLive()" placeholder="เสียงเคาะตอน 03:03"></div>
+            <div><label class="fld">คำโปรยสั้น</label><input id="cvHookText" oninput="updateCoverLive()" placeholder="อย่าเปิดประตู..."></div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="fld">สีป้าย / ชื่อตอน</label>
+            <div class="swatch-row" id="epColorSwatches"></div>
+          </div>
+        </div>
+
+        <!-- Scene & Visuals Card -->
+        <div class="card" style="margin-bottom:0;">
+          <h3 class="card-title" style="font-size:14px;margin-bottom:10px;">3. องค์ประกอบภาพ & โทนสี</h3>
+          <div class="grid g3">
+            <div><label class="fld">องค์ประกอบ</label>
+              <select id="cvComp" onchange="updateCoverLive()">
+                <option value="door">ประตูแง้มในความมืด</option>
+                <option value="shadow">เงาผีซ่อนด้านหลัง</option>
+                <option value="closeup">Close-up หน้าผวา</option>
+                <option value="cctv">CCTV / ฟุตเทจ</option>
+                <option value="mirror">กระจกสะท้อนหลอน</option>
+              </select>
+            </div>
+            <div><label class="fld">โทนสี</label>
+              <select id="cvPalette" onchange="updateCoverLive()">
+                <option value="blood">แดงเลือด-ดำ</option>
+                <option value="hospital">เขียวมืดร้าง</option>
+                <option value="purple">ม่วงหมอก</option>
+                <option value="candle">แสงเทียนไทย</option>
+              </select>
+            </div>
+            <div><label class="fld">เผยร่างผี</label>
+              <select id="cvReveal" onchange="updateCoverLive()">
+                <option value="faint">เงาลางๆ</option>
+                <option value="half">ครึ่งหน้า</option>
+                <option value="full">เต็มตา</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="fld">ตัวละครบนปก</label>
+            <div class="row" id="cvCharChips"></div>
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input type="checkbox" id="cvSafeZone" checked onchange="updateCoverLive()" style="width:auto;"> เส้น Safe Zone</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Cover Mockup Preview -->
+      <div class="mockup-stage">
+        <div id="coverMockup" class="cover-frame ar-9-16">
+          <div class="cover-sil" id="cvSil"></div>
+          <div class="cover-vignette"></div>
+          <div class="cover-safe show" id="cvSafeBox"></div>
+          <div class="cover-layer pos-bottom" id="cvLayer">
+            <span id="cvPrevBadge" class="cv-badge-el">EP.1</span>
+            <div id="cvPrevTitle" class="cv-title-el">ห้อง 404 ห้ามเปิดหลังตีสาม</div>
+            <div id="cvPrevEpTitle" class="cv-ep-title-el">เสียงเคาะตอน 03:03</div>
+            <div id="cvPrevHook" class="cv-hook-el">อย่าเปิดประตูหลังตีสาม</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--muted);" id="cvPreviewMeta">9:16 · Srisakdi + Kanit</div>
+      </div>
+    </div>
+
+    <!-- Outputs -->
+    <div class="card" style="margin-top:14px;">
+      <div class="card-h">
+        <h3 class="card-title">ผลลัพธ์ Prompt หน้าปก</h3>
+        <div class="row">
+          <button class="btn btn-sm btn-soft" onclick="saveCoverToTarget()">บันทึกตอนนี้</button>
+          <button class="btn btn-sm btn-purple" onclick="copyText(document.getElementById('cvPromptEn').value,'คัดลอก Prompt (EN) แล้ว')">คัดลอก EN</button>
+          <button class="btn btn-sm" onclick="copyText(document.getElementById('cvPromptTh').value,'คัดลอก Prompt (TH) แล้ว')">คัดลอก TH</button>
+          <button class="btn btn-sm btn-soft-red" onclick="copyText(NEG_COVER,'คัดลอก Negative แล้ว')">Negative</button>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div><label class="fld">Image Prompt (EN)</label><textarea id="cvPromptEn" class="mono" rows="5"></textarea></div>
+        <div><label class="fld">คำสั่งกำกับภาษาไทย (TH)</label><textarea id="cvPromptTh" rows="5"></textarea></div>
+      </div>
+    </div>
+
+    <!-- 5 EP Cover Batch -->
+    <div class="card">
+      <div class="card-h">
+        <h3 class="card-title">ชุดหน้าปกทั้ง 5 EP</h3>
+        <button class="btn btn-sm btn-soft" onclick="copyAll5Covers()">คัดลอกทั้ง 5 EP</button>
+      </div>
+      <div class="grid g2" id="allCoversList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: เวลา-คลัง -->
+  <section id="tab-library" class="panel">
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:10px;">สรุปเวลา 5 EP</h2>
+      <div id="runtimeBars" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <h2 class="card-title">ส่งออก & สำรอง</h2>
+        <button class="btn btn-sm btn-purple" onclick="saveCurrentToLibrary()">บันทึกลงคลัง</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm btn-red" onclick="exportWord()">Word (.doc)</button>
+        <button class="btn btn-sm" onclick="exportCsv()">CSV</button>
+        <button class="btn btn-sm" onclick="exportTxt()">TXT</button>
+        <button class="btn btn-sm" onclick="exportBackupJson()">สำรอง .json</button>
+        <label class="btn btn-sm" style="cursor:pointer;">กู้คืน .json<input type="file" accept=".json" style="display:none" onchange="importBackupJson(event)"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <input id="libSearch" placeholder="ค้นหา..." oninput="renderLibrary()" style="max-width:220px;">
+        <select id="libFilter" onchange="renderLibrary()" style="max-width:190px;">
+          <option value="all">ทั้งหมด</option>
+          <option>ผีหอพัก/ห้องเช่า</option><option>ผีไทยโบราณ/นางรำ</option><option>ผีบ้านร้าง/คฤหาสน์</option>
+          <option>ผีโรงพยาบาล</option><option>ผีทางสามแพร่ง</option><option>ผีกล้องวงจรปิด</option>
+        </select>
+      </div>
+      <div class="grid g2" id="libGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Fixed Bottom Nav (6 Menus) -->
+<nav class="bottom-nav" aria-label="เมนูหลัก">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn active" data-tab="series" onclick="switchTab('series')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+      <span>วางซีรีส์</span>
+    </button>
+    <button class="bnav-btn" data-tab="characters" onclick="switchTab('characters')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span>ตัวละคร</span>
+    </button>
+    <button class="bnav-btn" data-tab="script" onclick="switchTab('script')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>เขียนบท</span>
+    </button>
+    <button class="bnav-btn" data-tab="prompts" onclick="switchTab('prompts')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg>
+      <span>Prompt วิดีโอ</span>
+    </button>
+    <button class="bnav-btn" data-tab="cover" onclick="switchTab('cover')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>Prompt หน้าปก</span>
+    </button>
+    <button class="bnav-btn" data-tab="library" onclick="switchTab('library')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>เวลา-คลัง</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Floating HUD -->
+<div id="hudOverlay">
+  <div id="hudDragBar">
+    <div class="row" style="gap:4px;">
+      <button class="btn btn-sm" onclick="hudPrev()">◀</button>
+      <button class="btn btn-sm btn-red" id="hudPlayBtn" onclick="hudToggle()">เริ่ม</button>
+      <button class="btn btn-sm" onclick="hudNext()">▶</button>
+      <button class="btn btn-sm" onclick="hudReset()">รีเซ็ต</button>
+    </div>
+    <span id="hudCode" style="font-size:11px;font-weight:700;">EP1-S1.1</span>
+    <button class="btn btn-sm" onclick="closeHud()">✕</button>
+  </div>
+  <div id="hudBody">
+    <div>
+      <div class="row between">
+        <span id="hudType" class="badge b-purple">Shot</span>
+        <span id="hudTimer" class="hud-timer">06.0</span>
+      </div>
+      <div id="hudText" style="margin-top:8px;font-size:14.5px;font-weight:600;line-height:1.4;"></div>
+      <div id="hudSub" style="margin-top:5px;font-size:11.5px;color:var(--muted);"></div>
+    </div>
+    <small style="color:var(--muted);font-size:10.5px;">ลากย้ายได้ · ซ่อนปุ่มใน 5 วิ</small>
+  </div>
+</div>
+
+<!-- API Modal -->
+<div class="modal-bg" id="apiModal">
+  <div class="modal-box">
+    <div class="card-h" style="margin-bottom:8px;">
+      <h3 class="card-title">Gemini API Key</h3>
+      <button class="btn btn-sm" onclick="closeModal('apiModal')">✕</button>
+    </div>
+    <label class="fld">API Key (เก็บเฉพาะใน sessionStorage)</label>
+    <input id="apiKeyInput" type="password" class="mono" placeholder="AIza...">
+    <div class="row" style="margin-top:12px;">
+      <button class="btn btn-sm btn-purple" onclick="saveApiKey()">บันทึก</button>
+      <button class="btn btn-sm btn-soft-red" onclick="clearApiKey()">ล้างคีย์</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal-box" style="max-width:360px;">
+    <h3 id="cfTitle" style="margin:0 0 6px;font-size:15px;">ยืนยัน</h3>
+    <p id="cfMsg" style="margin:0 0 14px;font-size:13px;color:var(--muted);"></p>
+    <div class="row" style="justify-content:flex-end;">
+      <button class="btn btn-sm" onclick="closeModal('confirmModal')">ยกเลิก</button>
+      <button class="btn btn-sm btn-red" id="cfOk">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+
+<script>
+const LS_CUR='gds_v3_cur', LS_CHARS='gds_v3_chars', LS_LIB='gds_v3_lib', LS_THEME='gds_v3_theme', SS_KEY='gds_v3_api_key';
+const NEG_VIDEO='bright daylight, happy smile, cartoon, anime, deformed hands, extra fingers, inconsistent face, blurry, watermark';
+const NEG_COVER='garbled Thai text, misspelled vowels, unreadable messy font, watermark, logo, deformed hands, bright happy colors, cartoon, anime, low resolution';
+
+const FONTS = [
+  { id:'Srisakdi', label:'Srisakdi (ไทยสยองคลาสสิก)', en:'traditional Thai horror serif lettering inspired by Srisakdi font with sharp weathered terminals' },
+  { id:'Charmonman', label:'Charmonman (พู่กันอาถรรพ์)', en:'eerie haunted Thai brush calligraphy inspired by Charmonman font with tapering ink strokes' },
+  { id:'Noto Serif Thai', label:'Noto Serif Thai (เซอริฟภาพยนตร์)', en:'cinematic editorial Thai serif typography inspired by Noto Serif Thai font' },
+  { id:'Taviraj', label:'Taviraj (วรรณกรรมเก่า)', en:'vintage classic Thai literary serif typography inspired by Taviraj font' },
+  { id:'Kanit', label:'Kanit (หนาโมเดิร์น)', en:'bold geometric modern Thai sans-serif display lettering inspired by Kanit Bold font' },
+  { id:'Chakra Petch', label:'Chakra Petch (เหลี่ยมลึกลับ)', en:'sharp angular futuristic Thai display font inspired by Chakra Petch font' },
+  { id:'Prompt', label:'Prompt (คลีนร่วมสมัย)', en:'clean contemporary Thai sans-serif typography inspired by Prompt Bold font' },
+  { id:'Charm', label:'Charm (ลายมือโบราณ)', en:'haunting antique handwritten Thai script inspired by Charm font' },
+  { id:'Sarabun', label:'Sarabun (อ่านง่ายมาตรฐาน)', en:'crisp legible standard Thai typeface inspired by Sarabun font' }
+];
+
+const COLORS = [
+  { hex:'#f8fafc', name:'ขาวหม่น' },
+  { hex:'#dc2626', name:'แดงเลือด' },
+  { hex:'#d4a84f', name:'ทองเก่า' },
+  { hex:'#c084fc', name:'ม่วงหมอก' },
+  { hex:'#6ee7b7', name:'เขียววิญญาณ' }
+];
+
+const EFFECTS = {
+  fog: { label:'เงาหมอกลึก', css:'0 4px 20px rgba(0,0,0,0.95), 0 0 28px rgba(0,0,0,0.85)', en:'deep smoky drop shadow fading into mist' },
+  glow: { label:'ขอบเรืองแสงแดง', css:'0 0 12px rgba(220,38,38,0.85), 0 2px 10px rgba(0,0,0,0.95)', en:'subtle eerie crimson outer glow' },
+  cracked: { label:'รอยแตกผุ', css:'0 2px 0 rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.8)', en:'weathered distressed cracked stone texture' },
+  blood: { label:'หยดเลือดจาง', css:'0 6px 14px rgba(185,28,28,0.75), 0 2px 6px rgba(0,0,0,0.95)', en:'faint subtle dried blood drip texture at bottom edges' },
+  clean: { label:'เรียบคลีน', css:'0 2px 8px rgba(0,0,0,0.75)', en:'clean crisp matte finish' }
+};
+
+const PALETTES = {
+  blood: { en:'deep crimson and pitch-black chiaroscuro lighting', bg:'linear-gradient(160deg,#26070a,#10060a 55%,#07060a)' },
+  hospital: { en:'cold eerie teal abandoned hallway glow', bg:'linear-gradient(160deg,#072125,#0a1216 55%,#06080b)' },
+  purple: { en:'dark violet misty horror lighting', bg:'linear-gradient(160deg,#200b33,#10091a 55%,#07060a)' },
+  candle: { en:'flickering warm amber Thai candlelight in deep darkness', bg:'linear-gradient(160deg,#2c1606,#140c06 55%,#070605)' }
+};
+
+const COMPS = {
+  door:'ajar old wooden door cracked open revealing eerie eyes in darkness',
+  shadow:'terrified protagonist foreground with looming ghost silhouette behind',
+  closeup:'extreme close-up of terrified sweating face with wide eyes',
+  cctv:'grainy night-vision CCTV security camera perspective',
+  mirror:'creepy mirror reflection smiling differently from real person'
+};
+
+const PRESETS = {
+  viral:{ min:45, max:60 }, standard:{ min:60, max:90 }, mini:{ min:120, max:180 }
+};
+
+const DEFAULT_CHARS = [
+  { id:'c_nop', name:'นพ', role:'ตัวเอก', age:'27', gender:'ชายไทย', humanEn:'27-year-old Thai man, tired gaunt face, damp black hair, faded gray night-shift shirt', ghostEn:'possessed 27-year-old Thai man, pale skin, unblinking terrified eyes' },
+  { id:'c_min', name:'มินตรา', role:'ตัวสมทบ', age:'25', gender:'หญิงไทย', humanEn:'25-year-old Thai woman, anxious eyes, tied black hair, dark t-shirt', ghostEn:'pale ghostly reflection of 25-year-old Thai woman, dark hollow eyes' },
+  { id:'c_sri', name:'ป้าศรี', role:'ตัวหลอก', age:'62', gender:'หญิงไทย', humanEn:'62-year-old eerie Thai landlady, wrinkled face, gray hair bun, rusty keychain', ghostEn:'haunting 62-year-old Thai female spirit, pitch-black hollow eyes' },
+  { id:'c_g404', name:'หญิงชุดขาวห้อง 404', role:'ผีหลัก', age:'23', gender:'หญิงไทย', humanEn:'23-year-old Thai woman in vintage white nightdress, sad face', ghostEn:'terrifying 23-year-old Thai female ghost, pale clammy skin, wet long black hair, milky eyes, stained white nightdress' }
+];
+
+function mkSh(type,cam,dur,visual,dialogue,sfx,charIds=[],ghostIds=[],flagged=false,flagReason=''){
+  return { id:'sh_'+Math.random().toString(36).slice(2,8), type, cam, dur, visual, dialogue, sfx, charIds, ghostIds, flagged, flagReason };
+}
+function mkCover(epNum, epTitle, hook, comp, palette, titleFont='Srisakdi', epFont='Kanit'){
+  return {
+    aspect:'9:16', platform:'flow', embedText:true,
+    titleFont, titleText:'ห้อง 404 ห้ามเปิดหลังตีสาม', titleColor:'#f8fafc', titleEffect:'fog', titlePos:'bottom', titleSize:22,
+    epFont, badgeStyle:'red', badgeText:`EP.${epNum}`, epTitle, hookText:hook, epColor:'#dc2626',
+    comp, palette, reveal:epNum>=3?'full':'half', charStates:{ c_nop:'human', c_g404:'ghost' }, promptEn:'', promptTh:''
+  };
+}
+
+function createSampleSeries(){
+  return {
+    id:'ser_404_clean', title:'ห้อง 404 ห้ามเปิดหลังตีสาม', ghostType:'ผีหอพัก/ห้องเช่า',
+    location:'หอพักเก่าชั้น 4 ห้อง 404', tone:'กดดันหลอนจิตวิทยา', aspect:'9:16', preset:'standard',
+    logline:'ทุกตีสามจะมีเสียงเคาะ 3 ครั้งและรอยนิ้วเปียกน้ำใต้ประตูห้อง 404',
+    seriesCover: mkCover('1–5','ซีรีส์ 5 EP','ห้ามเปิดหลังตีสาม','door','blood','Srisakdi','Kanit'),
+    episodes: [
+      { ep:1, title:'เสียงเคาะตอน 03:03', summary:'คืนแรกในห้อง 404 กับเสียงเคาะ 3 ครั้ง', cover:mkCover(1,'เสียงเคาะตอน 03:03','อย่าก้มมองใต้ประตู','door','blood'),
+        scenes:[
+          { id:'s1_1', name:'เปิดตอน', fade:1, shots:[
+            mkSh('Close-Up','Handheld',7,'นพสะดุ้งตื่นเหงื่อแตก','นพ: "ถ้าได้ยินเสียงเคาะตอนตีสาม... อย่าเปิด"','เคาะ ตึก ตึก ตึก',['c_nop'],[]),
+            mkSh('Wide','Static',7,'ทางเดินหอพักไฟกระพริบ','(VO) "ห้องนี้ไม่เคยมีคนอยู่ครบเดือน"','นีออนจี่',[],[])
+          ]},
+          { id:'s1_2', name:'คราบน้ำหน้าประตู', fade:1, shots:[
+            mkSh('POV','Slow Dolly In',8,'น้ำสีดำไหลซึมใต้ประตู','นพ: "ฝนไม่ได้ตก ทำไมพื้นเปียก"','น้ำหยดติ๋ง',['c_nop'],[],true,'ควรเว้นเสียงเงียบท้ายช็อต 1 วิ'),
+            mkSh('Ghost Reveal','Static',8,'นิ้วซีดสอดผ่านใต้ประตู','ผี: "ขอกุญแจคืน..."','เล็บขูดปูน',['c_g404'],['c_g404'])
+          ]}
+        ]
+      },
+      { ep:2, title:'กล้องวงจรปิดที่ว่างเปล่า', summary:'นพเช็กกล้องแต่เห็นเงายืนซ้อนข้างหลัง', cover:mkCover(2,'กล้องวงจรปิดที่ว่างเปล่า','ในจอบอกว่ามีสองคน','cctv','hospital'),
+        scenes:[
+          { id:'s2_1', name:'เช็กกล้อง', fade:1, shots:[
+            mkSh('Close-Up','Handheld',7,'จอมือถือเล่นคลิป CCTV','นพ: "ผมตั้งกล้องจับผิดเมื่อคืน"','เสียงซ่าคลิป',['c_nop'],[]),
+            mkSh('Ghost Reveal','Slow Dolly In',8,'เส้นผมดำห้อยเหนือหัวนพ','ผี: "มองขึ้นมาทำไม"','กระซิบต่ำ',['c_g404'],['c_g404'])
+          ]}
+        ]
+      },
+      { ep:3, title:'รอยมือบนเพดาน', summary:'พบคราบมือดำเรียงเป็นทางบนเพดานห้อง', cover:mkCover(3,'รอยมือบนเพดาน','อย่าเงยหน้ามอง','mirror','purple'),
+        scenes:[
+          { id:'s3_1', name:'รอยมือ', fade:1, shots:[
+            mkSh('Low Angle','Slow Dolly In',8,'ไฟฉายส่องรอยมือเปียกบนเพดาน','มินตรา: "มันเดินอยู่ข้างบน!"','ฝีเท้าบนฝ้า',['c_min'],[]),
+            mkSh('Ghost Reveal','Whip Pan',8,'ผีหญิงคอเอียงจ้องลงมา','ผี: "คืนห้องให้กู..."','กรีดแหลมตัดดำ',['c_g404'],['c_g404'])
+          ]}
+        ]
+      },
+      { ep:4, title:'ข้อความจากคนตาย', summary:'มือถือเด้งแชตจากผู้เช่าคนก่อน', cover:mkCover(4,'ข้อความจากคนตาย','เบอร์นี้ปิดไป 3 ปีแล้ว','shadow','candle'),
+        scenes:[
+          { id:'s4_1', name:'แชตตีสาม', fade:1, shots:[
+            mkSh('Close-Up','Handheld',7,'หน้าจอมือถือเด้งข้อความ: อยู่ข้างหลัง','นพ: "ใครส่งมาวะ!"','แจ้งเตือนดังก้อง',['c_nop'],[]),
+            mkSh('Ghost Reveal','Static',8,'ป้าศรียืนยิ้มตาโหลถือพวงกุญแจ','ป้าศรี: "อยู่ด้วยกันนะลูก"','กุญแจกระทบ',['c_sri'],['c_sri'])
+          ]}
+        ]
+      },
+      { ep:5, title:'ผู้เช่าคนใหม่', summary:'เฉลยหักมุมว่าใครคือศพในห้อง 404', cover:mkCover(5,'ผู้เช่าคนใหม่','คนที่ตาย... คือใคร?','closeup','blood'),
+        scenes:[
+          { id:'s5_1', name:'เฉลยหักมุม', fade:1.5, shots:[
+            mkSh('Over-the-Shoulder','Slow Zoom Out',8,'นพมองกระจกแต่ไม่มีเงาตัวเอง','นพ: "ทำไมไม่มีเงาผม..."','หัวใจหยุดเต้น',['c_nop'],['c_nop']),
+            mkSh('Ghost Reveal','Static',8,'ผีหญิงและนพในร่างผียิ้มเต็มจอ','ทั้งคู่: "คืนนี้... มาเช่าห้องไหม"','เคาะ 3 ครั้งปิดท้าย',['c_nop','c_g404'],['c_nop','c_g404'])
+          ]}
+        ]
+      }
+    ]
+  };
+}
+
+let state, chars=[], library=[], curEpIdx=0, saveTimer=null, cvCharStates={};
+let sessionApiKey='', hudIdx=0, hudRunning=false, hudTimeLeft=0, hudInterval=null, hudHideTimer=null;
+
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg, type='ok'){
+  const w=document.getElementById('toastWrap'), d=document.createElement('div');
+  d.className='toast '+type; d.textContent=msg; w.appendChild(d);
+  setTimeout(()=>{ d.style.opacity='0'; d.style.transition='opacity .25s'; setTimeout(()=>d.remove(),250); },2600);
+}
+function copyText(txt, ok='คัดลอกแล้ว'){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast(ok,'ok'); }catch(e){ toast('คัดลอกไม่สำเร็จ','err'); }
+  ta.remove();
+}
+function dlBlob(content, filename, mime){
+  const b=new Blob([content],{type:mime}), u=URL.createObjectURL(b), a=document.createElement('a');
+  a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u);
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function confirmDialog(title, msg, onOk){
+  document.getElementById('cfTitle').textContent=title; document.getElementById('cfMsg').textContent=msg;
+  document.getElementById('cfOk').onclick=()=>{ closeModal('confirmModal'); onOk(); };
+  document.getElementById('confirmModal').classList.add('open');
+}
+function getEpStats(ep){
+  let shots=0, clipSec=0, fadeSec=0, flagged=0;
+  (ep.scenes||[]).forEach(sc=>{ fadeSec+=Number(sc.fade||0); (sc.shots||[]).forEach(sh=>{ shots++; clipSec+=Number(sh.dur||0); if(sh.flagged) flagged++; }); });
+  return { shots, clipSec, fadeSec, total:Math.round((clipSec+fadeSec)*10)/10, flagged };
+}
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{ localStorage.setItem(LS_CUR,JSON.stringify(state)); }catch(e){}
+    document.getElementById('headerSeriesName').textContent=state.title||'ไม่มีชื่อ';
+  },300);
+}
+function saveChars(){ try{ localStorage.setItem(LS_CHARS,JSON.stringify(chars)); }catch(e){} }
+function saveLib(){ try{ localStorage.setItem(LS_LIB,JSON.stringify(library)); }catch(e){} }
+
+/* THEME */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t==='light' ? '☀️ กลางวัน' : '🌙 กลางคืน';
+  try{ localStorage.setItem(LS_THEME, t); }catch(e){}
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur==='dark' ? 'light' : 'dark');
+}
+
+function loadAll(){
+  const savedTheme = localStorage.getItem(LS_THEME) || 'dark';
+  applyTheme(savedTheme);
+  try{ sessionApiKey = sessionStorage.getItem(SS_KEY)||''; }catch(e){}
+  try{ const c=localStorage.getItem(LS_CHARS); chars=c?JSON.parse(c):[...DEFAULT_CHARS]; }catch(e){ chars=[...DEFAULT_CHARS]; }
+  try{ const s=localStorage.getItem(LS_CUR); state=s?JSON.parse(s):createSampleSeries(); }catch(e){ state=createSampleSeries(); }
+  try{ const l=localStorage.getItem(LS_LIB); library=l?JSON.parse(l):[]; }catch(e){ library=[]; }
+  document.getElementById('headerSeriesName').textContent=state.title||'ไม่มีชื่อ';
+  document.getElementById('apiDot').className='dot '+(sessionApiKey?'dot-on':'');
+  initFontSelectors();
+}
+
+function initFontSelectors(){
+  const opts = FONTS.map(f=>`<option value="${f.id}">${f.label}</option>`).join('');
+  document.getElementById('cvTitleFont').innerHTML = opts;
+  document.getElementById('cvEpFont').innerHTML = opts;
+  document.getElementById('titleColorSwatches').innerHTML = COLORS.map(c=>`<button class="swatch-btn" data-color="${c.hex}" title="${c.name}" style="background:${c.hex}" onclick="setTitleColor('${c.hex}')"></button>`).join('');
+  document.getElementById('epColorSwatches').innerHTML = COLORS.map(c=>`<button class="swatch-btn" data-color="${c.hex}" title="${c.name}" style="background:${c.hex}" onclick="setEpColor('${c.hex}')"></button>`).join('');
+}
+
+function openApiModal(){ document.getElementById('apiKeyInput').value=sessionApiKey; document.getElementById('apiModal').classList.add('open'); }
+function saveApiKey(){
+  sessionApiKey=document.getElementById('apiKeyInput').value.trim();
+  try{ sessionStorage.setItem(SS_KEY,sessionApiKey); }catch(e){}
+  document.getElementById('apiDot').className='dot '+(sessionApiKey?'dot-on':'');
+  closeModal('apiModal'); toast(sessionApiKey?'บันทึก API Key แล้ว':'ใช้โหมดออฟไลน์','ok');
+}
+function clearApiKey(){
+  sessionApiKey=''; document.getElementById('apiKeyInput').value='';
+  try{ sessionStorage.removeItem(SS_KEY); }catch(e){}
+  document.getElementById('apiDot').className='dot';
+  closeModal('apiModal'); toast('ล้างคีย์แล้ว','ok');
+}
+
+function switchTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  if(id==='series') renderSeries();
+  if(id==='characters') renderChars();
+  if(id==='script') renderScriptTab();
+  if(id==='prompts') renderVideoPrompts();
+  if(id==='cover'){ loadCoverTarget(); renderAll5Covers(); }
+  if(id==='library') renderLibraryTab();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* TAB 1: SERIES */
+function renderSeries(){
+  document.getElementById('sTitle').value=state.title||'';
+  document.getElementById('sGhostType').value=state.ghostType||'ผีหอพัก/ห้องเช่า';
+  document.getElementById('sLocation').value=state.location||'';
+  document.getElementById('sPreset').value=state.preset||'standard';
+  document.getElementById('sTone').value=state.tone||'กดดันหลอนจิตวิทยา';
+  document.getElementById('sAspect').value=state.aspect||'9:16';
+  document.getElementById('sLogline').value=state.logline||'';
+  document.getElementById('arcCards').innerHTML=state.episodes.map((ep,i)=>{
+    const st=getEpStats(ep);
+    return `<div class="card" style="margin-bottom:0;">
+      <div class="row between" style="margin-bottom:8px;"><span class="badge b-red">EP.${ep.ep}</span><span class="badge b-purple">${st.total} วิ · ${st.shots} ช็อต</span></div>
+      <input value="${esc(ep.title)}" oninput="state.episodes[${i}].title=this.value;scheduleSave()" style="font-weight:600;margin-bottom:8px;">
+      <textarea rows="2" oninput="state.episodes[${i}].summary=this.value;scheduleSave()">${esc(ep.summary)}</textarea>
+      <div class="row between" style="margin-top:10px;">
+        <button class="btn btn-sm" onclick="curEpIdx=${i};switchTab('script')">เขียนบท</button>
+        <button class="btn btn-sm btn-soft" onclick="document.getElementById('cvTarget').value='${i}';switchTab('cover')">หน้าปก & ฟอนต์</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updateSeriesMeta(){
+  state.title=document.getElementById('sTitle').value;
+  state.ghostType=document.getElementById('sGhostType').value;
+  state.location=document.getElementById('sLocation').value;
+  state.preset=document.getElementById('sPreset').value;
+  state.tone=document.getElementById('sTone').value;
+  state.aspect=document.getElementById('sAspect').value;
+  state.logline=document.getElementById('sLogline').value;
+  scheduleSave();
+}
+function generateNewSeries(){
+  const pool=[
+    {t:'ลิฟต์ชั้น 13 กะดึก',g:'ผีกล้องวงจรปิด',l:'พนักงานกะดึกติดลิฟต์ที่หยุดชั้น 13 ซึ่งไม่มีในแปลนตึก'},
+    {t:'ศาลาร้างทางสามแพร่ง',g:'ผีทางสามแพร่ง',l:'รถเสียหน้าศาลาร้างตอนตีสอง เสียงนางรำเรียกชื่อทีละคน'}
+  ];
+  const p=pool[Math.floor(Math.random()*pool.length)];
+  state=createSampleSeries(); state.id='ser_'+Date.now(); state.title=p.t; state.ghostType=p.g; state.logline=p.l;
+  state.seriesCover.titleText=p.t; state.episodes.forEach(ep=>{ if(ep.cover) ep.cover.titleText=p.t; });
+  scheduleSave(); renderSeries(); toast('สุ่มซีรีส์ใหม่: '+p.t,'ok');
+}
+
+/* TAB 2: CHARS */
+function renderChars(){
+  document.getElementById('charGrid').innerHTML=chars.map(c=>`
+    <div class="card" style="margin-bottom:0;">
+      <div class="row between">
+        <div><b>${esc(c.name)}</b> <span class="badge ${c.role==='ผีหลัก'?'b-red':'b-purple'}">${esc(c.role)}</span></div>
+        <div class="row"><button class="btn btn-sm" onclick="editChar('${c.id}')">แก้</button><button class="btn btn-sm btn-soft-red" onclick="delChar('${c.id}')">ลบ</button></div>
+      </div>
+      <div class="mono" style="margin-top:8px;padding:7px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);"><b>Human:</b> ${esc(c.humanEn)}</div>
+      <div class="mono" style="margin-top:6px;padding:7px;background:var(--purple-soft);border-radius:8px;border:1px solid var(--purple-border);"><b>Ghost:</b> ${esc(c.ghostEn)}</div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn btn-sm" onclick="copyText('${esc(c.humanEn).replace(/'/g,"\\'")}','คัดลอก Human Lock แล้ว')">คัดลอกร่างคน</button>
+        <button class="btn btn-sm btn-soft" onclick="copyText('${esc(c.ghostEn).replace(/'/g,"\\'")}','คัดลอก Ghost Lock แล้ว')">คัดลอกร่างผี</button>
+      </div>
+    </div>`).join('');
+}
+function saveChar(){
+  const name=document.getElementById('cName').value.trim(); if(!name) return toast('กรุณาใส่ชื่อ','warn');
+  const id=document.getElementById('cEditId').value||('c_'+Date.now());
+  const o={id,name,role:document.getElementById('cRole').value,age:document.getElementById('cAge').value,gender:document.getElementById('cGender').value,humanEn:document.getElementById('cHumanEn').value,ghostEn:document.getElementById('cGhostEn').value};
+  const i=chars.findIndex(x=>x.id===id); if(i>=0) chars[i]=o; else chars.unshift(o);
+  saveChars(); clearCharForm(); renderChars(); toast('บันทึกแล้ว','ok');
+}
+function editChar(id){
+  const c=chars.find(x=>x.id===id); if(!c) return;
+  document.getElementById('cEditId').value=c.id; document.getElementById('cName').value=c.name; document.getElementById('cRole').value=c.role;
+  document.getElementById('cAge').value=c.age; document.getElementById('cGender').value=c.gender;
+  document.getElementById('cHumanEn').value=c.humanEn; document.getElementById('cGhostEn').value=c.ghostEn;
+}
+function delChar(id){ confirmDialog('ลบตัวละคร','ยืนยันการลบ?',()=>{ chars=chars.filter(x=>x.id!==id); saveChars(); renderChars(); toast('ลบแล้ว','ok'); }); }
+function clearCharForm(){ ['cEditId','cName','cAge','cGender','cHumanEn','cGhostEn'].forEach(i=>document.getElementById(i).value=''); }
+function exportCharsJson(){ dlBlob(JSON.stringify(chars,null,2),'ghost-characters.json','application/json'); toast('ส่งออกแล้ว','ok'); }
+function importCharsJson(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(Array.isArray(d)){ chars=d; saveChars(); renderChars(); toast('นำเข้าแล้ว','ok'); } }catch(e){ toast('ไฟล์ไม่ถูกต้อง','err'); } }; r.readAsText(f); ev.target.value=''; }
+
+/* TAB 3: SCRIPT */
+function renderScriptTab(){
+  const showQC=document.getElementById('toggleRedQC').checked;
+  document.getElementById('scriptEpPills').innerHTML=state.episodes.map((ep,i)=>{
+    const st=getEpStats(ep);
+    return `<button class="ep-pill ${i===curEpIdx?'active':''}" onclick="curEpIdx=${i};renderScriptTab()"><div class="ep-t">EP.${ep.ep} ${esc(ep.title)}</div><div class="ep-m">${st.total} วิ · ${st.shots} ช็อต ${st.flagged?`· ⚠${st.flagged}`:''}</div></button>`;
+  }).join('');
+  const ep=state.episodes[curEpIdx], st=getEpStats(ep), p=PRESETS[state.preset]||PRESETS.standard;
+  document.getElementById('tlLabel').textContent=`EP.${ep.ep} · ${st.total} วิ`;
+  document.getElementById('tlTarget').textContent=`เป้า ${p.min}–${p.max} วิ`;
+  document.getElementById('pacingTimeline').innerHTML=ep.scenes.flatMap(sc=>sc.shots.map(sh=>`<div class="tl-seg" style="flex:${sh.dur};background:${sh.type==='Ghost Reveal'?'var(--red)':'var(--purple)'}">${sh.dur}s</div>`)).join('');
+  document.getElementById('scriptContent').innerHTML=ep.scenes.map((sc,si)=>`
+    <div class="scene-box">
+      <div class="row between">
+        <div class="row"><span class="badge b-purple">ฉาก ${si+1}</span><input value="${esc(sc.name)}" oninput="state.episodes[${curEpIdx}].scenes[${si}].name=this.value;scheduleSave()" style="max-width:190px;font-weight:600;"></div>
+        <div class="row"><button class="btn btn-sm" onclick="addShot(${si})">+ ช็อต</button><button class="btn btn-sm btn-soft-red" onclick="state.episodes[${curEpIdx}].scenes.splice(${si},1);scheduleSave();renderScriptTab()">ลบ</button></div>
+      </div>
+      ${sc.shots.map((sh,hi)=>`
+        <div class="shot-box ${showQC&&sh.flagged?'shot-flagged':''}">
+          <div class="row between" style="margin-bottom:6px;">
+            <div class="row"><span class="badge b-red">S${si+1}.${hi+1}</span><input type="number" min="2" max="15" value="${sh.dur}" onchange="state.episodes[${curEpIdx}].scenes[${si}].shots[${hi}].dur=+this.value;scheduleSave();renderScriptTab()" style="width:54px;padding:4px 6px;"><span style="font-size:11.5px;color:var(--muted);">วิ · ${esc(sh.type)}</span></div>
+            <div class="row"><button class="btn btn-sm ${sh.flagged?'btn-red':''}" onclick="toggleFlag(${si},${hi})">⚠ ธงแดง</button><button class="btn btn-sm" onclick="state.episodes[${curEpIdx}].scenes[${si}].shots.splice(${hi},1);scheduleSave();renderScriptTab()">✕</button></div>
+          </div>
+          ${showQC&&sh.flagged&&sh.flagReason?`<div style="margin-bottom:6px;"><mark class="flag-red">${esc(sh.flagReason)}</mark></div>`:''}
+          <div class="grid g2">
+            <textarea rows="2" placeholder="ภาพ" oninput="state.episodes[${curEpIdx}].scenes[${si}].shots[${hi}].visual=this.value;scheduleSave()">${esc(sh.visual)}</textarea>
+            <textarea rows="2" placeholder="บทพูด" oninput="state.episodes[${curEpIdx}].scenes[${si}].shots[${hi}].dialogue=this.value;scheduleSave()">${esc(sh.dialogue)}</textarea>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+function addScene(){ state.episodes[curEpIdx].scenes.push({id:'sc_'+Date.now(),name:'ฉากใหม่',fade:1,shots:[mkSh('Medium','Static',6,'','','')]}); scheduleSave(); renderScriptTab(); }
+function addShot(si){ state.episodes[curEpIdx].scenes[si].shots.push(mkSh('Close-Up','Slow Dolly In',6,'','','')); scheduleSave(); renderScriptTab(); }
+function toggleFlag(si,hi){ const sh=state.episodes[curEpIdx].scenes[si].shots[hi]; sh.flagged=!sh.flagged; if(sh.flagged&&!sh.flagReason) sh.flagReason='จุดที่ควรตรวจสอบ'; scheduleSave(); renderScriptTab(); }
+function scanQC(){
+  let n=0; state.episodes[curEpIdx].scenes.forEach(sc=>sc.shots.forEach(sh=>{ if((sh.dialogue||'').length>sh.dur*14){ sh.flagged=true; sh.flagReason='บทพูดอาจยาวเกินเวลา'; n++; } }));
+  scheduleSave(); renderScriptTab(); toast(n?`พบ ${n} จุด`:'ไม่พบจุดปัญหา',n?'warn':'ok');
+}
+
+/* TYPOGRAPHY HELPER */
+function getFontDesc(id){ return (FONTS.find(f=>f.id===id)||FONTS[0]).en; }
+function buildTypographyClause(cv){
+  const tFont=getFontDesc(cv.titleFont), eFont=getFontDesc(cv.epFont);
+  const eff=(EFFECTS[cv.titleEffect]||EFFECTS.fog).en;
+  const en = `Title typography: exact Thai text "${cv.titleText||state.title}" in ${tFont}, color ${cv.titleColor||'#f8fafc'}, ${eff}, positioned at ${cv.titlePos||'bottom'} within safe zone. Episode badge & title: exact Thai text "${cv.badgeText||'EP'}" and "${cv.epTitle||''}" in ${eFont}, color ${cv.epColor||'#dc2626'}, badge style ${cv.badgeStyle||'red'}. Crisp legible Thai typography with accurate Thai vowels and tone marks.`;
+  const th = `ฟอนต์ชื่อเรื่อง: "${cv.titleText||state.title}" (${cv.titleFont}, สี ${cv.titleColor}, เอฟเฟกต์ ${(EFFECTS[cv.titleEffect]||EFFECTS.fog).label}, ตำแหน่ง ${cv.titlePos}) | ฟอนต์ป้าย EP/ชื่อตอน: "${cv.badgeText} · ${cv.epTitle}" (${cv.epFont}, สี ${cv.epColor}, รูปแบบ ${cv.badgeStyle})`;
+  return { en, th };
+}
+
+/* TAB 4: VIDEO PROMPTS */
+function buildVideoPrompt(ep, sc, sh, isFirst, isLast){
+  const tool=document.getElementById('pTool')?.value||'flow';
+  const light=document.getElementById('pLight')?.value||'Flickering fluorescent corridor';
+  const incOpen=document.getElementById('pIncludeOpenCard')?.checked;
+  const incEnd=document.getElementById('pIncludeEndCard')?.checked;
+  const cv=ep.cover||mkCover(ep.ep,ep.title,'','door','blood');
+  const locks=(sh.charIds||[]).map(id=>{ const c=chars.find(x=>x.id===id); if(!c) return ''; const isG=(sh.ghostIds||[]).includes(id); return `[LOCK ${c.name} ${isG?'GHOST':'HUMAN'}: ${isG?c.ghostEn:c.humanEn}]`; }).filter(Boolean).join(' ');
+  let extra='';
+  if(isFirst && incOpen) extra=` [OPENING TITLE CARD: ${buildTypographyClause(cv).en}]`;
+  if(isLast && incEnd) extra=` [END CARD: exact Thai text "ติดตามตอนต่อไป" in ${getFontDesc(cv.epFont)}, color ${cv.titleColor||'#f8fafc'}, subtle fade to black]`;
+  return `${tool==='flow'?'Google Flow horror shot':'Meta AI Video horror shot'}, ${sh.dur}s, ${sh.type}, ${sh.cam}. ${locks} Scene: ${sh.visual||sc.name}. Light: ${light}. SFX: ${sh.sfx}.${extra} --ar ${state.aspect||'9:16'}`;
+}
+function renderVideoPrompts(){
+  const ei=+(document.getElementById('pEpSel').value||0), ep=state.episodes[ei];
+  const flat=[]; ep.scenes.forEach((sc,si)=>sc.shots.forEach((sh,hi)=>flat.push({sc,sh,si,hi})));
+  document.getElementById('videoPromptList').innerHTML=flat.map((item,idx)=>{
+    const p=buildVideoPrompt(ep,item.sc,item.sh,idx===0,idx===flat.length-1), code=`EP${ep.ep}-S${item.si+1}.${item.hi+1}`;
+    const tag=idx===0?'Title Card เปิดตอน':(idx===flat.length-1?'การ์ดปิดตอน':'');
+    return `<div class="card"><div class="row between" style="margin-bottom:6px;"><div class="row"><span class="badge b-red">${code} · ${item.sh.dur}s</span>${tag?`<span class="badge b-purple">${tag}</span>`:''}</div><button class="btn btn-sm btn-purple" onclick="copyText('${esc(p).replace(/'/g,"\\'")}','คัดลอก ${code} แล้ว')">คัดลอก</button></div><textarea class="mono" rows="3">${esc(p)}</textarea></div>`;
+  }).join('');
+}
+function copyAllEpVideoPrompts(){
+  const ei=+(document.getElementById('pEpSel').value||0), ep=state.episodes[ei], flat=[];
+  ep.scenes.forEach((sc,si)=>sc.shots.forEach((sh,hi)=>flat.push({sc,sh,si,hi})));
+  let out=`=== EP.${ep.ep}: ${ep.title} ===\nNEGATIVE: ${NEG_VIDEO}\n\n`+flat.map((it,idx)=>`[EP${ep.ep}-S${it.si+1}.${it.hi+1}]\n${buildVideoPrompt(ep,it.sc,it.sh,idx===0,idx===flat.length-1)}`).join('\n\n');
+  copyText(out,'คัดลอกทั้ง EP แล้ว');
+}
+
+/* TAB 5: COVER & TYPOGRAPHY STUDIO */
+let curTitleColor='#f8fafc', curEpColor='#dc2626';
+function setTitleColor(hex){ curTitleColor=hex; updateCoverLive(); }
+function setEpColor(hex){ curEpColor=hex; updateCoverLive(); }
+function getActiveCover(){
+  const t=document.getElementById('cvTarget').value;
+  if(t==='series'){ state.seriesCover=state.seriesCover||mkCover('1–5','ซีรีส์ 5 EP','','door','blood'); return state.seriesCover; }
+  const ep=state.episodes[+t]; ep.cover=ep.cover||mkCover(ep.ep,ep.title,'','door','blood'); return ep.cover;
+}
+function loadCoverTarget(){
+  const cv=getActiveCover();
+  document.getElementById('cvAspect').value=cv.aspect||'9:16';
+  document.getElementById('cvPlatform').value=cv.platform||'flow';
+  document.getElementById('cvEmbedText').checked=cv.embedText!==false;
+  document.getElementById('cvTitleFont').value=cv.titleFont||'Srisakdi';
+  document.getElementById('cvTitleText').value=cv.titleText||state.title;
+  document.getElementById('cvTitleEffect').value=cv.titleEffect||'fog';
+  document.getElementById('cvTitlePos').value=cv.titlePos||'bottom';
+  document.getElementById('cvTitleSize').value=cv.titleSize||22;
+  document.getElementById('cvEpFont').value=cv.epFont||'Kanit';
+  document.getElementById('cvBadgeStyle').value=cv.badgeStyle||'red';
+  document.getElementById('cvBadgeText').value=cv.badgeText||'EP.1';
+  document.getElementById('cvEpTitle').value=cv.epTitle||'';
+  document.getElementById('cvHookText').value=cv.hookText||'';
+  document.getElementById('cvComp').value=cv.comp||'door';
+  document.getElementById('cvPalette').value=cv.palette||'blood';
+  document.getElementById('cvReveal').value=cv.reveal||'half';
+  curTitleColor=cv.titleColor||'#f8fafc'; curEpColor=cv.epColor||'#dc2626';
+  cvCharStates={...(cv.charStates||{c_nop:'human',c_g404:'ghost'})};
+  renderCvCharChips(); updateCoverLive();
+}
+function renderCvCharChips(){
+  document.getElementById('cvCharChips').innerHTML=chars.map(c=>{
+    const st=cvCharStates[c.id]||'off';
+    const cls=st==='ghost'?'btn-red':(st==='human'?'btn-purple':'');
+    const lbl=st==='ghost'?'ผี':(st==='human'?'คน':'ไม่ใส่');
+    return `<button class="btn btn-sm ${cls}" onclick="cvCharStates['${c.id}']=('${st}'==='off'?'human':'${st}'==='human'?'ghost':'off');renderCvCharChips();updateCoverLive()">${esc(c.name)}: ${lbl}</button>`;
+  }).join('');
+}
+function readCoverFromForm(){
+  return {
+    aspect:document.getElementById('cvAspect').value,
+    platform:document.getElementById('cvPlatform').value,
+    embedText:document.getElementById('cvEmbedText').checked,
+    titleFont:document.getElementById('cvTitleFont').value,
+    titleText:document.getElementById('cvTitleText').value,
+    titleColor:curTitleColor,
+    titleEffect:document.getElementById('cvTitleEffect').value,
+    titlePos:document.getElementById('cvTitlePos').value,
+    titleSize:+document.getElementById('cvTitleSize').value||22,
+    epFont:document.getElementById('cvEpFont').value,
+    badgeStyle:document.getElementById('cvBadgeStyle').value,
+    badgeText:document.getElementById('cvBadgeText').value,
+    epTitle:document.getElementById('cvEpTitle').value,
+    hookText:document.getElementById('cvHookText').value,
+    epColor:curEpColor,
+    comp:document.getElementById('cvComp').value,
+    palette:document.getElementById('cvPalette').value,
+    reveal:document.getElementById('cvReveal').value,
+    charStates:{...cvCharStates}
+  };
+}
+function buildCoverPrompts(cv){
+  const pal=PALETTES[cv.palette]||PALETTES.blood;
+  const comp=COMPS[cv.comp]||COMPS.door;
+  const locks=Object.entries(cv.charStates||{}).filter(([,v])=>v!=='off').map(([id,st])=>{ const c=chars.find(x=>x.id===id); return c?`[LOCK ${c.name} ${st==='ghost'?'GHOST':'HUMAN'}: ${st==='ghost'?c.ghostEn:c.humanEn}]`:''; }).filter(Boolean).join(' ');
+  const typo=buildTypographyClause(cv);
+  const ratio=cv.platform==='midjourney'?`--ar ${cv.aspect}`:`Aspect ratio ${cv.aspect}`;
+  const en=`Cinematic Thai horror cover art, ${comp}. Ghost visibility: ${cv.reveal}. ${locks} Location: ${state.location||'abandoned Thai apartment'}. Lighting: ${pal.en}. ${cv.embedText?typo.en:'Leave clean dark space for Thai title text.'} ${ratio}.`;
+  const th=`หน้าปกละครผีแนวภาพยนตร์ (${cv.aspect}) องค์ประกอบ: ${cv.comp}, โทนสี: ${cv.palette}\n${cv.embedText?typo.th:'(ไม่ฝังข้อความลงภาพ)'}\nNegative: ${NEG_COVER}`;
+  return { en, th };
+}
+function updateCoverLive(){
+  const cv=readCoverFromForm();
+  document.querySelectorAll('#titleColorSwatches .swatch-btn').forEach(b=>b.classList.toggle('active', b.dataset.color===cv.titleColor));
+  document.querySelectorAll('#epColorSwatches .swatch-btn').forEach(b=>b.classList.toggle('active', b.dataset.color===cv.epColor));
+
+  const tPrev=document.getElementById('titleFontPreview');
+  tPrev.style.fontFamily=`'${cv.titleFont}', sans-serif`; tPrev.style.color=cv.titleColor; tPrev.textContent=cv.titleText||state.title;
+  const ePrev=document.getElementById('epFontPreview');
+  ePrev.style.fontFamily=`'${cv.epFont}', sans-serif`; ePrev.textContent=`${cv.badgeText} · ${cv.epTitle}`;
+
+  // Mockup Frame
+  const fr=document.getElementById('coverMockup');
+  fr.className='cover-frame ar-'+cv.aspect.replace(':','-');
+  fr.style.background=(PALETTES[cv.palette]||PALETTES.blood).bg;
+  document.getElementById('cvSafeBox').classList.toggle('show', document.getElementById('cvSafeZone').checked);
+  const layer=document.getElementById('cvLayer');
+  layer.className='cover-layer pos-'+cv.titlePos;
+
+  const pBadge=document.getElementById('cvPrevBadge');
+  pBadge.style.fontFamily=`'${cv.epFont}', sans-serif`; pBadge.textContent=cv.badgeText;
+  if(cv.badgeStyle==='red'){ pBadge.style.background=cv.epColor; pBadge.style.color='#fff'; pBadge.style.border='none'; }
+  else if(cv.badgeStyle==='dark'){ pBadge.style.background='rgba(0,0,0,.7)'; pBadge.style.color=cv.epColor; pBadge.style.border=`1px solid ${cv.epColor}`; }
+  else if(cv.badgeStyle==='white'){ pBadge.style.background='transparent'; pBadge.style.color='#f8fafc'; pBadge.style.border='none'; pBadge.style.paddingLeft='0'; }
+  else if(cv.badgeStyle==='metal'){ pBadge.style.background='linear-gradient(180deg,#cbd5e1,#64748b)'; pBadge.style.color='#0f172a'; pBadge.style.border='none'; }
+  else { pBadge.style.background='rgba(0,0,0,.4)'; pBadge.style.color=cv.epColor; pBadge.style.border=`1px solid ${cv.epColor}`; pBadge.style.boxShadow=`0 0 10px ${cv.epColor}`; }
+
+  const pTitle=document.getElementById('cvPrevTitle');
+  pTitle.style.fontFamily=`'${cv.titleFont}', sans-serif`; pTitle.style.color=cv.titleColor;
+  pTitle.style.fontSize=cv.titleSize+'px'; pTitle.style.textShadow=(EFFECTS[cv.titleEffect]||EFFECTS.fog).css;
+  pTitle.textContent=cv.titleText||state.title;
+
+  const pEp=document.getElementById('cvPrevEpTitle');
+  pEp.style.fontFamily=`'${cv.epFont}', sans-serif`; pEp.style.color='#f1f5f9'; pEp.textContent=cv.epTitle;
+  document.getElementById('cvPrevHook').textContent=cv.hookText;
+  document.getElementById('cvSil').innerHTML=`<svg width="60%" height="60%" viewBox="0 0 100 120" fill="rgba(255,255,255,.2)"><ellipse cx="50" cy="36" rx="18" ry="22"/><path d="M18 118c4-34 16-50 32-50s28 16 32 50z"/><circle cx="43" cy="35" r="2.2" fill="#fff"/><circle cx="57" cy="35" r="2.2" fill="#fff"/></svg>`;
+  document.getElementById('cvPreviewMeta').textContent=`${cv.aspect} · ${cv.titleFont} + ${cv.epFont}`;
+
+  const out=buildCoverPrompts(cv);
+  document.getElementById('cvPromptEn').value=out.en;
+  document.getElementById('cvPromptTh').value=out.th;
+}
+function saveCoverToTarget(){
+  const target=document.getElementById('cvTarget').value, cv=readCoverFromForm(), out=buildCoverPrompts(cv);
+  cv.promptEn=out.en; cv.promptTh=out.th;
+  if(target==='series') state.seriesCover=cv; else state.episodes[+target].cover=cv;
+  scheduleSave(); renderAll5Covers(); toast('บันทึกหน้าปก & ฟอนต์แล้ว','ok');
+}
+function randomizeCoverIdea(){
+  const fk=FONTS.map(f=>f.id), pk=Object.keys(PALETTES), ck=Object.keys(COMPS);
+  document.getElementById('cvTitleFont').value=fk[Math.floor(Math.random()*fk.length)];
+  document.getElementById('cvPalette').value=pk[Math.floor(Math.random()*pk.length)];
+  document.getElementById('cvComp').value=ck[Math.floor(Math.random()*ck.length)];
+  updateCoverLive();
+}
+function generateAll5Covers(){
+  const base=readCoverFromForm();
+  state.episodes.forEach((ep,i)=>{
+    const cv={ ...base, badgeText:`EP.${ep.ep}`, epTitle:ep.title, hookText:(ep.cover||{}).hookText||ep.summary };
+    const out=buildCoverPrompts(cv); cv.promptEn=out.en; cv.promptTh=out.th; ep.cover=cv;
+  });
+  scheduleSave(); renderAll5Covers(); toast('สร้างหน้าปกพร้อมฟอนต์ครบ 5 EP แล้ว','ok');
+}
+function renderAll5Covers(){
+  document.getElementById('allCoversList').innerHTML=state.episodes.map(ep=>{
+    const cv=ep.cover||mkCover(ep.ep,ep.title,'','door','blood');
+    const pr=cv.promptEn||buildCoverPrompts(cv).en;
+    return `<div class="card" style="margin-bottom:0;background:var(--bg2);">
+      <div class="row between" style="margin-bottom:6px;">
+        <span class="badge b-red" style="font-family:'${cv.epFont}',sans-serif;">${esc(cv.badgeText)}</span>
+        <button class="btn btn-sm btn-soft" onclick="copyText('${esc(pr).replace(/'/g,"\\'")}','คัดลอก EP.${ep.ep} แล้ว')">คัดลอก</button>
+      </div>
+      <div style="font-family:'${cv.titleFont}',sans-serif;font-size:17px;font-weight:700;margin-bottom:2px;">${esc(cv.titleText||state.title)}</div>
+      <div style="font-family:'${cv.epFont}',sans-serif;font-size:12.5px;color:var(--muted);margin-bottom:6px;">${esc(cv.epTitle||ep.title)}</div>
+      <textarea class="mono" rows="3" readonly>${esc(pr)}</textarea>
+    </div>`;
+  }).join('');
+}
+function copyAll5Covers(){
+  const txt=state.episodes.map(ep=>{ const cv=ep.cover||mkCover(ep.ep,ep.title,'','door','blood'); return `[EP.${ep.ep} | ${cv.titleFont} + ${cv.epFont}]\n${cv.promptEn||buildCoverPrompts(cv).en}`; }).join('\n\n');
+  copyText(txt,'คัดลอกหน้าปกครบ 5 EP แล้ว');
+}
+
+/* TAB 6: LIBRARY & EXPORT */
+function renderLibraryTab(){
+  const p=PRESETS[state.preset]||PRESETS.standard;
+  document.getElementById('runtimeBars').innerHTML=state.episodes.map(ep=>{
+    const st=getEpStats(ep), pct=Math.min(100,Math.round((st.total/p.max)*100));
+    const clr=st.total<p.min?'var(--amber)':(st.total>p.max?'var(--red)':'var(--emerald)');
+    return `<div style="display:flex;align-items:center;gap:10px;font-size:12.5px;"><b style="width:44px;">EP.${ep.ep}</b><div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${pct}%;background:${clr}"></div></div><span style="width:92px;text-align:right;font-weight:600;color:${clr}">${st.total} วิ · ${st.shots} ช็อต</span></div>`;
+  }).join('');
+  renderLibrary();
+}
+function saveCurrentToLibrary(){
+  const c=JSON.parse(JSON.stringify(state)); c.savedAt=new Date().toLocaleString('th-TH');
+  const i=library.findIndex(x=>x.id===c.id); if(i>=0) library[i]=c; else library.unshift(c);
+  saveLib(); renderLibrary(); toast('บันทึกแล้ว','ok');
+}
+function renderLibrary(){
+  const q=(document.getElementById('libSearch')?.value||'').toLowerCase(), f=document.getElementById('libFilter')?.value||'all';
+  const items=library.filter(x=>(!q||(x.title||'').toLowerCase().includes(q))&&(f==='all'||x.ghostType===f));
+  document.getElementById('libGrid').innerHTML=items.length?items.map(x=>`<div class="card" style="margin-bottom:0;background:var(--bg2);"><div class="row between"><b>${esc(x.title)}</b><span class="badge b-purple">${esc(x.ghostType)}</span></div><div class="row" style="margin-top:8px;"><button class="btn btn-sm btn-purple" onclick="loadSeries('${x.id}')">เปิด</button><button class="btn btn-sm btn-soft-red" onclick="delSeries('${x.id}')">ลบ</button></div></div>`).join(''):`<div style="color:var(--muted);font-size:13px;">ยังไม่มีประวัติ</div>`;
+}
+function loadSeries(id){ const x=library.find(a=>a.id===id); if(!x) return; state=JSON.parse(JSON.stringify(x)); scheduleSave(); switchTab('series'); toast('โหลดแล้ว','ok'); }
+function delSeries(id){ confirmDialog('ลบซีรีส์','ยืนยันการลบ?',()=>{ library=library.filter(a=>a.id!==id); saveLib(); renderLibrary(); toast('ลบแล้ว','ok'); }); }
+
+function exportWord(){
+  let b=`<h1>${esc(state.title)}</h1><p>${esc(state.ghostType)} · ${esc(state.location)}</p>`;
+  b+=`<h2>ตารางฟอนต์หน้าปก (Typography Spec)</h2><table><tr><th>EP</th><th>ฟอนต์ชื่อเรื่อง</th><th>ฟอนต์ EP/ชื่อตอน</th><th>Prompt หน้าปก</th></tr>${state.episodes.map(ep=>{ const cv=ep.cover||{}; return `<tr><td>EP.${ep.ep}</td><td>${esc(cv.titleFont)}</td><td>${esc(cv.epFont)}</td><td>${esc(cv.promptEn||buildCoverPrompts(cv).en)}</td></tr>`; }).join('')}</table>`;
+  state.episodes.forEach(ep=>{
+    b+=`<h2>EP.${ep.ep}: ${esc(ep.title)}</h2><table><tr><th>ช็อต</th><th>เวลา</th><th>ภาพ/บทพูด</th></tr>${ep.scenes.flatMap((sc,si)=>sc.shots.map((sh,hi)=>`<tr><td>S${si+1}.${hi+1}</td><td>${sh.dur}s</td><td>${esc(sh.visual)}<br>${esc(sh.dialogue)}${sh.flagged?`<div style="color:#b91c1c">⚠ ${esc(sh.flagReason)}</div>`:''}</td></tr>`)).join('')}</table>`;
+  });
+  dlBlob('\ufeff'+`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><style>body{font-family:'Sarabun',sans-serif;font-size:11pt}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #888;padding:6px;vertical-align:top}</style></head><body>${b}</body></html>`, `${state.title||'ghost'}.doc`, 'application/msword;charset=utf-8');
+  toast('ส่งออก Word สำเร็จ','ok');
+}
+function exportCsv(){
+  const rows=[['EP','TitleFont','EpFont','CoverPrompt']];
+  state.episodes.forEach(ep=>{ const cv=ep.cover||{}; rows.push([`EP.${ep.ep}`,cv.titleFont||'',cv.epFont||'',cv.promptEn||'']); });
+  dlBlob('\ufeff'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'), `${state.title||'ghost'}.csv`, 'text/csv;charset=utf-8');
+  toast('ส่งออก CSV แล้ว','ok');
+}
+function exportTxt(){
+  const txt=state.episodes.map(ep=>`EP.${ep.ep}: ${ep.title}\n${(ep.cover||{}).promptEn||''}`).join('\n\n');
+  dlBlob(txt, `${state.title||'ghost'}.txt`, 'text/plain;charset=utf-8'); toast('ส่งออก TXT แล้ว','ok');
+}
+function exportBackupJson(){ dlBlob(JSON.stringify({state,chars,library},null,2),'ghost-studio-backup.json','application/json'); toast('สำรองแล้ว','ok'); }
+function importBackupJson(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.state) state=d.state; if(d.chars) chars=d.chars; if(d.library) library=d.library; scheduleSave(); saveChars(); saveLib(); switchTab('series'); toast('กู้คืนแล้ว','ok'); }catch(e){ toast('ไฟล์ไม่ถูกต้อง','err'); } }; r.readAsText(f); ev.target.value=''; }
+
+/* FLOATING HUD */
+function getFlatShots(){ const ep=state.episodes[curEpIdx], list=[]; ep.scenes.forEach((sc,si)=>sc.shots.forEach((sh,hi)=>list.push({code:`EP${ep.ep}-S${si+1}.${hi+1}`,...sh}))); return list; }
+function showHudControls(){
+  const ov=document.getElementById('hudOverlay'); ov.classList.remove('controls-hidden');
+  clearTimeout(hudHideTimer); hudHideTimer=setTimeout(()=>{ if(ov.classList.contains('open')) ov.classList.add('controls-hidden'); },5000);
+}
+function openHud(){ document.getElementById('hudOverlay').classList.add('open'); hudIdx=0; loadHudShot(); showHudControls(); }
+function closeHud(){ clearInterval(hudInterval); hudRunning=false; document.getElementById('hudOverlay').classList.remove('open'); }
+function loadHudShot(){
+  const list=getFlatShots(); if(!list.length) return;
+  hudIdx=Math.max(0,Math.min(list.length-1,hudIdx)); const sh=list[hudIdx]; hudTimeLeft=sh.dur;
+  document.getElementById('hudCode').textContent=sh.code; document.getElementById('hudType').textContent=`${sh.type} · ${sh.cam}`;
+  document.getElementById('hudText').textContent=sh.dialogue||'(ไม่มีบทพูด)'; document.getElementById('hudSub').textContent=sh.visual||''; renderHudTimer();
+}
+function renderHudTimer(){ const el=document.getElementById('hudTimer'); el.textContent=Math.max(0,hudTimeLeft).toFixed(1); el.classList.toggle('warn',hudTimeLeft<=2); }
+function hudToggle(){
+  hudRunning=!hudRunning; document.getElementById('hudPlayBtn').textContent=hudRunning?'หยุด':'เริ่ม'; clearInterval(hudInterval);
+  if(hudRunning) hudInterval=setInterval(()=>{ hudTimeLeft-=0.1; if(hudTimeLeft<=0){ hudTimeLeft=0; renderHudTimer(); hudNext(); } else renderHudTimer(); },100);
+  showHudControls();
+}
+function hudReset(){ loadHudShot(); showHudControls(); }
+function hudPrev(){ hudIdx--; loadHudShot(); showHudControls(); }
+function hudNext(){ const l=getFlatShots(); if(hudIdx<l.length-1){ hudIdx++; loadHudShot(); } else { hudRunning=false; clearInterval(hudInterval); document.getElementById('hudPlayBtn').textContent='เริ่ม'; } showHudControls(); }
+
+(function initHudDrag(){
+  const ov=document.getElementById('hudOverlay'), bar=document.getElementById('hudDragBar');
+  let drag=false,sx=0,sy=0,sl=0,st=0;
+  function start(cx,cy){ drag=true; const r=ov.getBoundingClientRect(); sx=cx; sy=cy; sl=r.left; st=r.top; ov.style.right='auto'; ov.style.bottom='auto'; ov.style.left=sl+'px'; ov.style.top=st+'px'; showHudControls(); }
+  function move(cx,cy){ if(!drag) return; ov.style.left=Math.max(4,Math.min(window.innerWidth-ov.offsetWidth-4,sl+(cx-sx)))+'px'; ov.style.top=Math.max(4,Math.min(window.innerHeight-ov.offsetHeight-4,st+(cy-sy)))+'px'; }
+  bar.addEventListener('mousedown',e=>{ if(e.target.tagName!=='BUTTON') start(e.clientX,e.clientY); });
+  window.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+  window.addEventListener('mouseup',()=>drag=false);
+  bar.addEventListener('touchstart',e=>{ if(e.target.tagName!=='BUTTON') start(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+  window.addEventListener('touchmove',e=>{ if(drag) move(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+  window.addEventListener('touchend',()=>drag=false);
+  ov.addEventListener('mousemove',showHudControls); ov.addEventListener('touchstart',showHudControls,{passive:true});
+})();
+
+window.addEventListener('DOMContentLoaded', ()=>{ loadAll(); renderSeries(); });
+</script>
+</body>
+</html>
